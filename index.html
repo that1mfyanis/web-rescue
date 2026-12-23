@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web Rescue Sprint — Votre site réparé et en ligne aujourd'hui | Yanis Aitouali</title>
+  <meta name="description" content="Sprint web d'urgence à Alger : diagnostic, corrections, sécurisation de base et mise en ligne de votre site ou landing page en une journée. Prix fixe 135 000 DZD (≈ 1 000 USD).">
+  <meta property="og:title" content="Web Rescue Sprint — Votre site réparé et en ligne aujourd'hui">
+  <meta property="og:description" content="Diagnostic, corrections prioritaires, sécurisation de base et mise en ligne. Un seul projet à la fois. 135 000 DZD tout compris.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230b1f1a'/><path d='M22 52h16l8-24 10 44 8-20h14' fill='none' stroke='%23b8ff5a' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #0b1f1a;
+      --ink-2: #123128;
+      --paper: #f7f8f2;
+      --white: #ffffff;
+      --lime: #b8ff5a;
+      --lime-dark: #6fcf1f;
+      --muted: #5f6e68;
+      --line: #dce2da;
+      --warm: #f1f4ea;
+      --orange: #ff7a45;
+      --radius: 20px;
+      --mono: "DM Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --display: "Space Grotesk", "Manrope", system-ui, sans-serif;
+      --body: "Manrope", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--body);
+      font-size: 17px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .wrap { width: min(1160px, calc(100% - 40px)); margin: 0 auto; }
+    .mono { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 7px 13px; border: 1px solid rgba(11,31,26,.16); border-radius: 999px;
+      background: rgba(255,255,255,.7); font-family: var(--mono); font-size: 11px;
+      letter-spacing: .06em; text-transform: uppercase; white-space: nowrap;
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--lime-dark); display: inline-block; }
+    .dot.pulse { box-shadow: 0 0 0 0 rgba(111,207,31,.6); animation: pulse 2s infinite; }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(111,207,31,.55); }
+      70% { box-shadow: 0 0 0 9px rgba(111,207,31,0); }
+      100% { box-shadow: 0 0 0 0 rgba(111,207,31,0); }
+    }
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(247,248,242,.88); backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(11,31,26,.08);
+    }
+    .nav { height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; font-weight: 800; letter-spacing: -.02em; }
+    .brand-mark {
+      width: 32px; height: 32px; border-radius: 9px; background: var(--ink);
+      display: grid; place-items: center;
+    }
+    .brand-mark svg { width: 21px; height: 21px; }
+    .nav-links { display: flex; align-items: center; gap: 26px; font-size: 14px; font-weight: 600; }
+    .nav-links a { text-decoration: none; color: #33433e; }
+    .nav-links a:hover { color: var(--ink); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      min-height: 48px; padding: 0 20px; border-radius: 12px;
+      background: var(--ink); color: #fff; text-decoration: none;
+      font-weight: 700; font-size: 15px; border: 1px solid var(--ink);
+      transition: transform .16s ease, background .16s ease, box-shadow .16s ease;
+      white-space: nowrap; cursor: pointer;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(11,31,26,.18); }
+    .btn.lime { background: var(--lime); color: var(--ink); border-color: var(--lime); }
+    .btn.lime:hover { background: #c8ff7c; }
+    .btn.ghost { background: transparent; color: var(--ink); border-color: rgba(11,31,26,.22); }
+    .btn.ghost:hover { background: #fff; box-shadow: none; }
+    .btn.small { min-height: 40px; padding: 0 15px; font-size: 13.5px; border-radius: 10px; }
+    .btn svg { width: 16px; height: 16px; flex: none; }
+
+    /* HERO */
+    .hero { padding: 34px 0 64px; }
+    .hero-card {
+      position: relative; overflow: hidden; border-radius: 28px;
+      background: var(--ink); color: #f4f7ef; padding: 58px 58px 52px;
+      display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(310px, .7fr); gap: 48px;
+      box-shadow: 0 30px 70px rgba(11,31,26,.18);
+    }
+    .hero-card::before {
+      content: ""; position: absolute; width: 560px; height: 560px; right: -190px; top: -270px;
+      border-radius: 50%; background: radial-gradient(circle, rgba(184,255,90,.24), rgba(184,255,90,0) 66%);
+    }
+    .hero-card::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .16;
+      background-image: linear-gradient(rgba(255,255,255,.13) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.13) 1px, transparent 1px);
+      background-size: 54px 54px;
+      mask-image: linear-gradient(to left, #000, transparent 58%);
+      -webkit-mask-image: linear-gradient(to left, #000, transparent 58%);
+    }
+    .hero-main, .price-card { position: relative; z-index: 1; }
+    .hero .pill { background: rgba(255,255,255,.07); border-color: rgba(255,255,255,.14); color: #e8f0e2; }
+    h1 {
+      font-family: var(--display); font-weight: 700; letter-spacing: -.045em;
+      font-size: clamp(40px, 5.4vw, 68px); line-height: 1.01; margin: 22px 0 22px;
+    }
+    h1 .hl { color: var(--lime); }
+    .hero-sub { color: #b9c7c0; font-size: 18px; max-width: 640px; margin: 0 0 30px; line-height: 1.65; }
+    .hero-sub strong { color: #f4f7ef; font-weight: 600; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 34px; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 10px 22px; color: #a8b8b0; font-size: 13.5px; }
+    .hero-meta span { display: inline-flex; align-items: center; gap: 7px; }
+    .hero-meta svg { width: 15px; height: 15px; color: var(--lime); }
+    .price-card {
+      background: #fff; color: var(--ink); border-radius: 20px; padding: 26px;
+      align-self: center; box-shadow: 0 18px 44px rgba(0,0,0,.25);
+    }
+    .price-label { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 18px; }
+    .price-label .mono { color: var(--muted); }
+    .slot-tag { background: #eefadf; color: #35660d; padding: 5px 9px; border-radius: 7px; font-family: var(--mono); font-size: 10.5px; letter-spacing: .04em; }
+    .price { font-family: var(--display); font-size: 43px; font-weight: 700; letter-spacing: -.045em; line-height: 1; }
+    .price small { font-family: var(--body); font-size: 15px; font-weight: 600; letter-spacing: 0; color: var(--muted); margin-left: 4px; }
+    .price-usd { color: var(--muted); font-size: 14px; margin-top: 7px; }
+    .price-list { list-style: none; padding: 0; margin: 21px 0 22px; border-top: 1px solid var(--line); }
+    .price-list li { display: flex; gap: 10px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; font-weight: 600; }
+    .price-list svg { width: 17px; height: 17px; margin-top: 2px; color: var(--lime-dark); flex: none; }
+    .price-note { font-size: 12px; color: var(--muted); line-height: 1.5; margin: 14px 0 0; text-align: center; }
+    .price-card .btn { width: 100%; }
+
+    /* TRUST STRIP */
+    .trust { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 16px; }
+    .trust-item { background: #fff; border: 1px solid var(--line); border-radius: 15px; padding: 17px 19px; display: flex; gap: 12px; align-items: flex-start; }
+    .trust-icon { width: 35px; height: 35px; border-radius: 10px; background: var(--warm); display: grid; place-items: center; flex: none; }
+    .trust-icon svg { width: 18px; height: 18px; }
+    .trust-item b { display: block; font-size: 14.5px; line-height: 1.35; }
+    .trust-item span { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; line-height: 1.45; }
+
+    /* SECTIONS */
+    section { padding: 62px 0; }
+    .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 30px; }
+    .section-head .mono { color: #6d7f77; display: block; margin-bottom: 9px; }
+    h2 { font-family: var(--display); font-weight: 600; letter-spacing: -.035em; font-size: clamp(29px, 3.5vw, 43px); line-height: 1.08; margin: 0; max-width: 730px; }
+    .section-lead { color: var(--muted); max-width: 480px; margin: 0; font-size: 15.5px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; }
+    .card h3 { font-family: var(--display); font-size: 21px; letter-spacing: -.02em; margin: 0 0 10px; }
+    .card p { color: var(--muted); margin: 0; font-size: 15px; }
+    .problem-card { position: relative; overflow: hidden; }
+    .problem-card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--orange); opacity: .8; }
+    .problem-card.ok::before { background: var(--lime-dark); }
+    .kicker-row { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+    .num { width: 29px; height: 29px; display: grid; place-items: center; border-radius: 8px; background: var(--ink); color: var(--lime); font-family: var(--mono); font-size: 12px; }
+    .problem-tag { font-family: var(--mono); font-size: 10.5px; color: #a2431c; letter-spacing: .06em; text-transform: uppercase; }
+    .problem-card.ok .problem-tag { color: #3b7210; }
+
+    .deliverables { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .deliverable { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 24px; min-height: 190px; display: flex; flex-direction: column; }
+    .deliverable .d-icon { width: 39px; height: 39px; border-radius: 11px; background: var(--ink); color: var(--lime); display: grid; place-items: center; margin-bottom: 19px; }
+    .deliverable .d-icon svg { width: 20px; height: 20px; }
+    .deliverable h3 { font-family: var(--display); font-size: 18.5px; line-height: 1.2; margin: 0 0 8px; letter-spacing: -.02em; }
+    .deliverable p { color: var(--muted); font-size: 14px; line-height: 1.55; margin: 0; }
+    .deliverable.wide { grid-column: span 2; background: var(--ink); color: #fff; border-color: var(--ink); flex-direction: row; align-items: center; gap: 24px; }
+    .deliverable.wide p { color: #b9c7c0; }
+    .deliverable.wide .d-icon { flex: none; margin: 0; background: var(--lime); color: var(--ink); }
+
+    /* PROCESS */
+    .process-wrap { background: var(--ink); color: #fff; border-radius: 28px; padding: 47px 50px 50px; position: relative; overflow: hidden; }
+    .process-wrap .mono { color: #9cb0a7; }
+    .process-wrap h2 { color: #fff; }
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 34px; }
+    .step { background: rgba(255,255,255,.055); border: 1px solid rgba(255,255,255,.11); border-radius: 16px; padding: 20px 19px 22px; }
+    .step .s-num { font-family: var(--mono); font-size: 11px; color: var(--lime); display: block; margin-bottom: 28px; }
+    .step h3 { font-family: var(--display); font-size: 18px; letter-spacing: -.02em; margin: 0 0 7px; }
+    .step p { color: #b1c0b9; font-size: 13.5px; line-height: 1.55; margin: 0; }
+    .process-foot { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 28px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.13); color: #b9c7c0; font-size: 13.5px; }
+    .process-foot strong { color: #fff; }
+
+    /* FOR WHO */
+    .audience { display: grid; grid-template-columns: .9fr 1.1fr; gap: 40px; align-items: center; }
+    .audience-copy p { color: var(--muted); font-size: 16px; margin: 17px 0 24px; max-width: 470px; }
+    .audience-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .audience-tags span { padding: 7px 12px; background: #fff; border: 1px solid var(--line); border-radius: 9px; font-size: 13px; font-weight: 600; }
+    .audience-list { display: grid; gap: 10px; }
+    .audience-item { display: flex; gap: 13px; align-items: flex-start; background: #fff; border: 1px solid var(--line); border-radius: 15px; padding: 17px 18px; }
+    .audience-item .check { width: 23px; height: 23px; border-radius: 50%; background: #eefadf; color: #3b7210; display: grid; place-items: center; flex: none; margin-top: 1px; }
+    .audience-item .check svg { width: 13px; height: 13px; }
+    .audience-item b { font-size: 14.5px; display: block; line-height: 1.4; }
+    .audience-item span { font-size: 13px; color: var(--muted); display: block; margin-top: 1px; }
+
+    /* ABOUT */
+    .about { display: grid; grid-template-columns: .8fr 1.2fr; gap: 46px; align-items: start; }
+    .about-card { background: var(--warm); border-radius: 22px; padding: 29px; position: sticky; top: 92px; }
+    .avatar { width: 70px; height: 70px; border-radius: 19px; background: var(--ink); color: var(--lime); display: grid; place-items: center; font-family: var(--display); font-weight: 700; font-size: 25px; margin-bottom: 17px; }
+    .about-card h3 { font-family: var(--display); margin: 0 0 2px; font-size: 22px; letter-spacing: -.025em; }
+    .about-role { color: var(--muted); font-size: 13.5px; margin: 0 0 20px; }
+    .about-links { display: grid; gap: 8px; margin-top: 20px; }
+    .about-links a { display: flex; align-items: center; justify-content: space-between; padding: 11px 12px; background: #fff; border: 1px solid var(--line); border-radius: 10px; text-decoration: none; font-size: 13px; font-weight: 600; transition: border-color .15s, transform .15s; }
+    .about-links a:hover { border-color: var(--ink); transform: translateX(2px); }
+    .about-links svg { width: 14px; height: 14px; color: var(--muted); }
+    .about-body p { color: #3d4e48; font-size: 16.5px; margin: 0 0 17px; }
+    .about-body strong { color: var(--ink); }
+    .proof { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 25px; }
+    .proof-item { background: #fff; border: 1px solid var(--line); border-radius: 13px; padding: 15px; }
+    .proof-item b { display: block; font-family: var(--display); font-size: 23px; letter-spacing: -.03em; line-height: 1.1; }
+    .proof-item span { display: block; color: var(--muted); font-size: 12px; margin-top: 4px; line-height: 1.4; }
+
+    /* FAQ */
+    .faq { max-width: 860px; margin: 0 auto; }
+    .faq-item { border-bottom: 1px solid var(--line); }
+    .faq-item:first-child { border-top: 1px solid var(--line); }
+    .faq-item summary { list-style: none; cursor: pointer; padding: 21px 4px; display: flex; justify-content: space-between; gap: 22px; align-items: center; font-weight: 700; font-size: 16.5px; }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary .plus { width: 25px; height: 25px; border: 1px solid var(--line); border-radius: 50%; display: grid; place-items: center; flex: none; font-weight: 500; color: var(--muted); font-size: 18px; line-height: 1; transition: transform .2s; }
+    .faq-item[open] summary .plus { transform: rotate(45deg); background: var(--ink); color: #fff; border-color: var(--ink); }
+    .faq-answer { color: var(--muted); padding: 0 44px 22px 4px; font-size: 15px; max-width: 740px; }
+    .faq-answer a { color: var(--ink); font-weight: 600; }
+
+    /* CTA */
+    .final { padding-top: 12px; padding-bottom: 70px; }
+    .final-card { background: var(--lime); border-radius: 28px; padding: 46px 50px; display: flex; align-items: center; justify-content: space-between; gap: 36px; position: relative; overflow: hidden; }
+    .final-card::after { content: ""; position: absolute; width: 330px; height: 330px; border: 1px solid rgba(11,31,26,.16); border-radius: 50%; right: 24%; top: -170px; pointer-events: none; }
+    .final-card h2 { max-width: 650px; font-size: clamp(29px, 3.5vw, 44px); }
+    .final-card p { margin: 11px 0 0; color: #2f4d16; font-size: 15px; }
+    .final-actions { display: flex; flex-direction: column; gap: 9px; min-width: 190px; position: relative; z-index: 1; }
+    .final-actions .btn.ghost { border-color: rgba(11,31,26,.3); }
+
+    footer { border-top: 1px solid var(--line); padding: 24px 0 34px; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; color: var(--muted); font-size: 12.5px; }
+    .footer-inner a { text-decoration: none; font-weight: 600; color: var(--ink); }
+    .footer-links { display: flex; gap: 18px; }
+
+    @media (max-width: 980px) {
+      .hero-card { grid-template-columns: 1fr; padding: 40px 34px 34px; gap: 30px; }
+      .price-card { max-width: 460px; }
+      .deliverables { grid-template-columns: 1fr 1fr; }
+      .deliverable.wide { grid-column: span 2; }
+      .steps { grid-template-columns: 1fr 1fr; }
+      .audience, .about { grid-template-columns: 1fr; gap: 26px; }
+      .about-card { position: static; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 680px) {
+      .wrap { width: min(100% - 26px, 1160px); }
+      .hero { padding-top: 16px; padding-bottom: 42px; }
+      .hero-card { padding: 28px 22px 24px; border-radius: 22px; }
+      h1 { font-size: 40px; }
+      .hero-sub { font-size: 16px; }
+      .trust { grid-template-columns: 1fr; }
+      .section-head { display: block; }
+      .section-lead { margin-top: 12px; }
+      .grid-2, .deliverables { grid-template-columns: 1fr; }
+      .deliverable.wide { grid-column: auto; flex-direction: column; align-items: flex-start; }
+      .process-wrap, .final-card { padding: 32px 23px; border-radius: 22px; }
+      .steps { grid-template-columns: 1fr; }
+      .process-foot, .final-card, .footer-inner { flex-direction: column; align-items: flex-start; }
+      .final-actions { width: 100%; }
+      .proof { grid-template-columns: 1fr 1fr; }
+      section { padding: 44px 0; }
+      .nav .btn { display: none; }
+      .footer-links { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 100 100" fill="none"><path d="M14 54h20l10-30 13 52 10-22h19" stroke="#b8ff5a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span>Yanis Aitouali <span style="color:#7f9088;font-weight:500;">/ Web Rescue</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Navigation">
+        <a href="#offre">L'offre</a>
+        <a href="#process">Comment ça marche</a>
+        <a href="#apropos">Qui suis-je</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="btn small lime" href="#reserver">Réserver le créneau</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-card">
+          <div class="hero-main">
+            <span class="pill"><span class="dot pulse"></span> 1 créneau ouvert aujourd'hui · Alger &amp; à distance</span>
+            <h1>Votre site est cassé, lent ou absent ?<br><span class="hl">Je le mets en ligne aujourd'hui.</span></h1>
+            <p class="hero-sub">Un sprint web concentré sur l'essentiel : <strong>diagnostic, corrections prioritaires, sécurisation de base et mise en ligne</strong>. Vous repartez avec un site qui fonctionne — pas avec une liste de problèmes.</p>
+            <div class="hero-ctas">
+              <a class="btn lime" href="#reserver">Réserver mon créneau
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+              <a class="btn ghost" style="color:#f4f7ef;border-color:rgba(255,255,255,.23);" href="#offre">Voir ce qui est inclus</a>
+            </div>
+            <div class="hero-meta">
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Prix fixe, sans surprise</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Un seul client à la fois</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Livraison le jour même</span>
+            </div>
+          </div>
+
+          <aside class="price-card" aria-label="Tarif">
+            <div class="price-label">
+              <span class="mono">Web Rescue Sprint</span>
+              <span class="slot-tag">SLOT DU JOUR</span>
+            </div>
+            <div class="price">135 000 <small>DZD</small></div>
+            <div class="price-usd">≈ 1 000 USD · tout compris</div>
+            <ul class="price-list">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Diagnostic complet + priorisation</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Corrections &amp; mise en ligne</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Sécurité de base + sauvegarde</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Rapport court + vidéo de passation</li>
+            </ul>
+            <a class="btn" href="#reserver">Bloquer le créneau</a>
+            <p class="price-note">50% à la réservation · 50% à la livraison<br>CCP / BaridiMob · Facture fournie</p>
+          </aside>
+        </div>
+
+        <div class="trust" aria-label="Points clés">
+          <div class="trust-item">
+            <span class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#0b1f1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+            <div><b>Réalisé par un profil sécurité &amp; dev</b><span>Co-lead du club Shellmates, étudiant à l'ESI Alger.</span></div>
+          </div>
+          <div class="trust-item">
+            <span class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#0b1f1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+            <div><b>Vous ne payez pas pour attendre</b><span>Un livrable concret à la fin du créneau, pas un devis à rallonge.</span></div>
+          </div>
+          <div class="trust-item">
+            <span class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#0b1f1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M8 4v16"/></svg></span>
+            <div><b>Périmètre clair, prix fixe</b><span>On valide ensemble ce qui est fait avant de commencer.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="offre">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="mono">01 — Le problème</span>
+            <h2>Un site qui ne travaille pas pour vous, c'est un client perdu chaque jour.</h2>
+          </div>
+          <p class="section-lead">Vous n'avez pas besoin d'un projet de 3 mois. Vous avez besoin que ça marche, aujourd'hui.</p>
+        </div>
+
+        <div class="grid-2" style="margin-bottom: 34px;">
+          <div class="card problem-card">
+            <div class="kicker-row"><span class="num">!</span><span class="problem-tag">Ça vous coûte de l'argent</span></div>
+            <h3>Le site est en panne, lent ou non sécurisé</h3>
+            <p>Page blanche, formulaire mort, lien cassé, certificat expiré, WordPress qui rame ou tentative de piratage : chaque heure d'indisponibilité vous fait perdre des appels et des ventes.</p>
+          </div>
+          <div class="card problem-card ok">
+            <div class="kicker-row"><span class="num" style="background:#eefadf;color:#35660d;">✓</span><span class="problem-tag">Après le sprint</span></div>
+            <h3>Un site propre, rapide et prêt à recevoir vos clients</h3>
+            <p>Le problème bloquant est identifié et corrigé en priorité. Votre site est accessible, lisible sur mobile, sécurisé au niveau de base, sauvegardé et vous savez exactement comment le gérer.</p>
+          </div>
+        </div>
+
+        <div class="section-head" style="margin-bottom: 22px;">
+          <div>
+            <span class="mono">02 — Ce que vous obtenez</span>
+            <h2>Le sprint, concrètement.</h2>
+          </div>
+        </div>
+
+        <div class="deliverables">
+          <div class="deliverable">
+            <span class="d-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M11 8v6M8 11h6"/></svg></span>
+            <h3>Diagnostic express</h3>
+            <p>Revue du site : bugs visibles, lenteur, mobile, SEO de base, formulaires, erreurs techniques et principaux risques de sécurité.</p>
+          </div>
+          <div class="deliverable">
+            <span class="d-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4 2.5-2.5Z"/></svg></span>
+            <h3>Corrections prioritaires</h3>
+            <p>Je corrige ce qui bloque vraiment : pages en erreur, formulaire de contact, liens, affichage mobile, lenteur ou contenu cassé.</p>
+          </div>
+          <div class="deliverable">
+            <span class="d-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+            <h3>Sécurisation de base</h3>
+            <p>HTTPS, en-têtes de sécurité, sauvegarde, accès et mots de passe, mises à jour critiques. Le socle pour dormir tranquille.</p>
+          </div>
+          <div class="deliverable wide">
+            <span class="d-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            <div>
+              <h3>Mise en ligne + passation</h3>
+              <p>Déploiement sur votre hébergement ou domaine, vérification finale, rapport court et vidéo de passation pour que vous restiez autonome.</p>
+            </div>
+          </div>
+          <div class="deliverable">
+            <span class="d-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 14h4"/></svg></span>
+            <h3>Pas de site ? Landing page offerte dans le sprint</h3>
+            <p>Si vous n'avez encore rien en ligne, je construis une page vitrine claire avec vos services, vos coordonnées, WhatsApp et Google Maps.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="process" style="padding-top: 12px;">
+      <div class="wrap">
+        <div class="process-wrap">
+          <span class="mono">03 — Le déroulement</span>
+          <h2>Quatre étapes. Une seule journée.</h2>
+          <div class="steps">
+            <div class="step">
+              <span class="s-num">01 / BRIEF</span>
+              <h3>Vous m'envoyez le lien</h3>
+              <p>Le lien de votre site, ce qui ne va pas, et ce que vous voulez obtenir. 5 minutes suffisent.</p>
+            </div>
+            <div class="step">
+              <span class="s-num">02 / CADRAGE</span>
+              <h3>Je confirme le périmètre</h3>
+              <p>On valide noir sur blanc ce qui sera livré dans le créneau. Vous réglez l'acompte de 50% pour bloquer la session.</p>
+            </div>
+            <div class="step">
+              <span class="s-num">03 / SPRINT</span>
+              <h3>Je travaille, vous suivez</h3>
+              <p>Corrections, sécurisation, tests. Vous recevez un point d'avancement et le lien de préproduction si utile.</p>
+            </div>
+            <div class="step">
+              <span class="s-num">04 / LIVE</span>
+              <h3>On met en ligne</h3>
+              <p>Vérification finale, sauvegarde, remise du rapport et de la vidéo. Solde de 50% à la mise en ligne.</p>
+            </div>
+          </div>
+          <div class="process-foot">
+            <span><strong>Garantie de cadrage :</strong> si après le diagnostic le travail dépasse le créneau, vous recevez un plan priorisé et vous décidez — sans coût caché.</span>
+            <a class="btn small lime" href="#reserver">Commencer par le brief</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pour-qui">
+      <div class="wrap audience">
+        <div class="audience-copy">
+          <span class="mono">04 — Pour qui</span>
+          <h2>Pensé pour les petites structures qui n'ont pas d'équipe technique.</h2>
+          <p>Vous gérez votre activité et votre site est un outil, pas un projet informatique. Ce sprint est fait pour vous si vous avez besoin d'un résultat immédiat, avec un interlocuteur direct.</p>
+          <div class="audience-tags">
+            <span>Commerces locaux</span><span>Restaurants &amp; cafés</span><span>Cliniques &amp; cabinets</span><span>Coachs &amp; formateurs</span><span>Agences</span><span>Startups</span><span>E-commerçants</span>
+          </div>
+        </div>
+        <div class="audience-list">
+          <div class="audience-item">
+            <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+            <div><b>Votre site existe mais ne convertit pas</b><span>Il est daté, lent ou illisible sur téléphone. On le remet d'aplomb rapidement.</span></div>
+          </div>
+          <div class="audience-item">
+            <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+            <div><b>Vous n'avez pas encore de site</b><span>Vous voulez une page vitrine professionnelle avec vos services et un bouton WhatsApp.</span></div>
+          </div>
+          <div class="audience-item">
+            <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+            <div><b>Quelque chose est cassé, maintenant</b><span>Erreur 500, page blanche, formulaire HS, certificat expiré, site suspendu ou piraté.</span></div>
+          </div>
+          <div class="audience-item">
+            <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+            <div><b>Vous voulez un contrôle de sécurité simple</b><span>Un état des lieux clair des risques de base, sans jargon et sans audit à 5 000 USD.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="apropos" style="padding-top: 22px;">
+      <div class="wrap about">
+        <div class="about-card">
+          <div class="avatar">YA</div>
+          <h3>Yanis Aitouali</h3>
+          <p class="about-role">Étudiant en systèmes d'information · ESI Alger<br>Co-lead Shellmates Club · Cybersécurité &amp; dev web</p>
+          <p style="font-size:14px;color:#4d5d56;margin:0;">Basé à Alger. J'interviens à distance partout en Algérie, et en présentiel sur Alger selon le projet.</p>
+          <div class="about-links">
+            <a href="https://www.linkedin.com/in/aitouali-yanis-4662642a9/" target="_blank" rel="noopener">LinkedIn <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+            <a href="https://github.com/that1mfyanis" target="_blank" rel="noopener">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+            <a href="mailto:ny_aitouali@esi.dz">ny_aitouali@esi.dz <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+          </div>
+        </div>
+        <div class="about-body">
+          <span class="mono" style="display:block;color:#6d7f77;margin-bottom:10px;">05 — Qui suis-je</span>
+          <h2 style="margin-bottom:18px;">Je passe mes journées à casser des sites. Ici, je les répare.</h2>
+          <p>Je suis <strong>Yanis Aitouali</strong>, étudiant en systèmes d'information à l'ESI d'Alger et co-responsable du club <strong>Shellmates</strong>, spécialisé en cybersécurité. Je m'entraîne et je compétitionne en sécurité offensive (CTF, challenges web, cryptographie, forensique) et je développe des applications web et des outils — dont une extension de test de pénétration et des plateformes full-stack.</p>
+          <p>Ce double regard <strong>développeur + sécurité</strong> est exactement ce dont un petit site a besoin : je ne me contente pas de le rendre joli, je vérifie aussi qu'il ne tombe pas au premier problème.</p>
+          <p>Le Web Rescue Sprint est mon format court : <strong>un problème clair, un créneau bloqué, un résultat livré</strong>. Pas de tunnel de plusieurs semaines, pas de facture qui double en route.</p>
+          <div class="proof">
+            <div class="proof-item"><b>ESI Alger</b><span>Étudiant en systèmes d'information</span></div>
+            <div class="proof-item"><b>Shellmates</b><span>Co-lead du club cybersécurité</span></div>
+            <div class="proof-item"><b>Full-stack</b><span>Web, Python, sécurité applicative</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" style="padding-top: 26px;">
+      <div class="wrap">
+        <div class="section-head" style="justify-content:center;text-align:center;">
+          <div>
+            <span class="mono">06 — Questions fréquentes</span>
+            <h2 style="margin:0 auto;">Avant de réserver.</h2>
+          </div>
+        </div>
+        <div class="faq">
+          <details class="faq-item" open>
+            <summary>Qu'est-ce qui est exactement inclus dans les 135 000 DZD ? <span class="plus">+</span></summary>
+            <div class="faq-answer">Un diagnostic de votre site (ou de votre besoin si vous n'en avez pas), les corrections prioritaires ou la création d'une landing page vitrine, la sécurisation de base, la mise en ligne et une passation (rapport + vidéo). Le périmètre précis est validé avant le paiement de l'acompte, pour éviter toute surprise.</div>
+          </details>
+          <details class="faq-item">
+            <summary>Et si mon site est piraté ou contient un virus ? <span class="plus">+</span></summary>
+            <div class="faq-answer">Le sprint inclut un diagnostic de sécurité et une remise en état de base : isolation du problème, nettoyage des éléments manifestement malveillants, mise à jour des accès et sauvegarde. Si le nettoyage complet dépasse le créneau, je vous remets un plan d'action priorisé et vous choisissez la suite.</div>
+          </details>
+          <details class="faq-item">
+            <summary>Je n'ai pas de site. Est-ce que ça marche quand même ? <span class="plus">+</span></summary>
+            <div class="faq-answer">Oui. Dans ce cas, le sprint sert à créer une landing page vitrine professionnelle : présentation de votre activité, services, zone d'intervention, bouton d'appel et WhatsApp, formulaire de contact, Google Maps et bases SEO. Vous fournissez vos textes, photos et logo (ou je pars sur une base propre à valider).</div>
+          </details>
+          <details class="faq-item">
+            <summary>Comment se passe le paiement ? <span class="plus">+</span></summary>
+            <div class="faq-answer">50% à la réservation pour bloquer le créneau, 50% à la mise en ligne. Paiement par virement CCP / BaridiMob (RIB communiqué par message privé) ou en espèces à Alger. Une facture simple est fournie. Le prix en USD (≈ 1 000 USD) est indicatif ; le règlement se fait en DZD.</div>
+          </details>
+          <details class="faq-item">
+            <summary>Est-ce que vous travaillez avec des clients hors d'Alger ? <span class="plus">+</span></summary>
+            <div class="faq-answer">Oui, tout se fait à distance par message, e-mail ou appel. Pour les clients à Alger, un point de synchronisation en présentiel est possible selon la localisation et l'horaire.</div>
+          </details>
+          <details class="faq-item">
+            <summary>Pourquoi un prix fixe à 135 000 DZD ? <span class="plus">+</span></summary>
+            <div class="faq-answer">Parce que vous achetez un résultat, pas des heures. Le tarif couvre le temps de diagnostic, de correction, de sécurisation, de déploiement et de passation, ainsi que la responsabilité qui va avec. Si votre besoin dépasse le cadre du sprint, je vous le dis avant de commencer.</div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="final" id="reserver">
+      <div class="wrap">
+        <div class="final-card">
+          <div>
+            <span class="mono" style="display:block;color:#36551b;margin-bottom:12px;">Prêt à démarrer ?</span>
+            <h2>Envoyez-moi le lien de votre site. Je vous dis en 10 minutes si je peux le sauver aujourd'hui.</h2>
+            <p>Réponse rapide par e-mail ou LinkedIn. Un seul créneau est ouvert pour cette session.</p>
+          </div>
+          <div class="final-actions">
+            <a class="btn" href="mailto:ny_aitouali@esi.dz?subject=Web%20Rescue%20Sprint%20%E2%80%94%20Brief%20de%20mon%20site&body=Bonjour%20Yanis%2C%0A%0ALien%20de%20mon%20site%20%3A%20%0AProbl%C3%A8me%20principal%20%3A%20%0ACe%20que%20je%20veux%20obtenir%20%3A%20%0ADisponibilit%C3%A9%20pour%20un%20appel%20%3A%20%0A%0AMerci%20!">Réserver par e-mail</a>
+            <a class="btn ghost" href="https://www.linkedin.com/in/aitouali-yanis-4662642a9/" target="_blank" rel="noopener">Message LinkedIn</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© 2026 Yanis Aitouali · Web Rescue Sprint · Alger, Algérie</span>
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/in/aitouali-yanis-4662642a9/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/that1mfyanis" target="_blank" rel="noopener">GitHub</a>
+        <a href="mailto:ny_aitouali@esi.dz">Contact</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
